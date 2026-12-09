@@ -23,7 +23,7 @@ if [ -n "${SCREENTIME_BINARY:-}" ]; then
   built=$SCREENTIME_BINARY
 else
   command -v cargo >/dev/null || { echo "cargo not found: install Rust (Arch: pacman -S rust) or pass SCREENTIME_BINARY=" >&2; exit 1; }
-  cargo build --release --locked --manifest-path "$here/Cargo.toml"
+  nice -n 19 cargo build --release --locked --manifest-path "$here/Cargo.toml"   # niced: don't fight a running game
   built="$here/target/release/screentime"
 fi
 "$built" --version >/dev/null
